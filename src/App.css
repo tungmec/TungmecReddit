@@ -1,22 +1,44 @@
 .App {
-  width: 100vw;
+  width: 95vw;
   display: flex;
   flex-direction: column;
   align-items: center;
   border: solid 1px rebeccapurple;
+  padding: 5px 5px;
 }
-.d1 {
-  width: 50%;
+.postView{
+  width: 100%;
+  margin-top: 20px;
   display: flex;
   flex-direction: row;
+  justify-content: space-evenly;
+}
+.postList {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   border: solid 1px blue;
 }
-.d2 {
-  width: 70%;
+.postDetail {
+  width: 10%;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   border: solid 1px blue;
+}
+.postItem {
+
+  border: solid 1px red;
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.itemSelfText {
+  color: red;
+}
+.itemMedia{
+  width: 50%;
 }

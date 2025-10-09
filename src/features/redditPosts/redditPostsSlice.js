@@ -37,9 +37,9 @@ Data response from Reddit structure:
   }
 }
 */
-const getRedditHot = createAsyncThunk(
+export const getRedditPost = createAsyncThunk(
     "redditPosts/getHotPosts",
-    async (arg, thunkAPI) => {
+    async (arg = {}, thunkAPI) => {
         const {direction, id} = arg;
         let requestURL = "https://www.reddit.com/hot.json";
         // change URL if get hot post when change page (next or previos)
@@ -77,37 +77,49 @@ const redditPostsSlice = createSlice({
         before:null,
         after: null,
         redditPosts: [],
-        fetchError:"",
-        isGettingHot: false,
-        failToGetHot: false,
+        fetchError:null,
+        isGettingPost: false,
+        failToGetPost: false,
     },
     reducers: {
 
     },
-    extraReducers: {
-        [getRedditHot.pending]: (state) => {
-            state.isGettingHot = true;
-            state.failToGetHot = false;
-        },
-        [getRedditHot.fulfilled]: (state, action) => {
+    extraReducers: (builder) => {
+      builder
+        .addCase(getRedditPost.pending, (state) => {
+            state.isGettingPost = true;
+            state.failToGetPost = false;
+        })
+        .addCase(getRedditPost.fulfilled, (state, action) => {
             const {before, after, redditPosts} = action.payload;
             state.before = before;
             state.after = after;
             state.redditPosts = redditPosts;
-            state.isGettingHot = false;
-            state.failToGetHot = false;
-        },
-        [getRedditHot.rejected]: (state, action) => {
+            state.isGettingPost = false;
+            state.failToGetPost = false;
+        })
+        .addCase(getRedditPost.rejected, (state, action) => {
             state.fetchError = action.payload || action.error?.message || "Unknown error";
-            state.isGettingHot = false;
-            state.failToGetHot = true;
-        }
+            state.isGettingPost = false;
+            state.failToGetPost = null;
+        })
 
     },
 
 });
+//  Create selectors: 
+// select status of slice :
+export const selectGettingPostStatus = (state) => {
+   return  state.redditPosts.fetchError
+};
 
+//  select all Slice data getted form Reddit
+export const selectAllLoadingData = (state) => {
+  return state.redditPosts
+};
+//  select all post:
 export const selectPosts = (state) => {
   return state.redditPosts.redditPosts
 };
+
 export default redditPostsSlice.reducer;
